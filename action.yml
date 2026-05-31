@@ -1,0 +1,35 @@
+name: 'PR Size Labeler'
+description: 'Automatically label pull requests with a size label (size/XS … size/XL) based on the number of changed lines.'
+author: 'wvbx4vgvrt-dev'
+
+branding:
+  icon: 'tag'
+  color: 'blue'
+
+inputs:
+  token:
+    description: 'GitHub token used to read the PR and manage labels.'
+    required: false
+    default: ${{ github.token }}
+  label-prefix:
+    description: 'Prefix for the size labels.'
+    required: false
+    default: 'size/'
+  thresholds:
+    description: 'Exclusive upper bounds per size, e.g. "XS=10,S=30,M=100,L=500". Anything >= the L bound becomes XL.'
+    required: false
+    default: 'XS=10,S=30,M=100,L=500'
+  count-deletions:
+    description: 'Count deleted lines in addition to added lines.'
+    required: false
+    default: 'true'
+
+outputs:
+  size:
+    description: 'The computed size bucket (XS, S, M, L, or XL).'
+  label:
+    description: 'The full label that was applied to the pull request.'
+
+runs:
+  using: 'node20'
+  main: 'index.js'

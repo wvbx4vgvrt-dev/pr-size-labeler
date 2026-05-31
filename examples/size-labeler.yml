@@ -1,0 +1,20 @@
+# 把这个文件放到你仓库的 .github/workflows/ 目录下即可启用。
+name: PR Size Labeler
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label PR by size
+        uses: wvbx4vgvrt-dev/pr-size-labeler@v1
+        with:
+          # 以下都是可选项,这里展示默认值。
+          thresholds: 'XS=10,S=30,M=100,L=500'
+          count-deletions: 'true'
