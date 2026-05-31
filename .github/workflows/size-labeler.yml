@@ -1,0 +1,17 @@
+name: PR Size Labeler
+
+# 本仓库自用:每个 PR 都用这个 Action 自己给自己打体积标签(dogfooding)。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Label this PR by size
+        uses: ./
